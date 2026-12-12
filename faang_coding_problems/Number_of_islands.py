@@ -6,10 +6,9 @@ class Solution:
         visited=set()
         for i in range(len(grid)):
             for j in range(len(grid[0])):
-                if self.isValid(i,j,grid):
-                    if self.getId(i,j) not in visited and grid[i][j]=='1':
-                        self.bfs_traversal(i,j,grid,visited)
-                        noof_islands+=1
+                if self.getId(i,j) not in visited and grid[i][j]=='1':
+                    self.bfs_traversal(i,j,grid,visited)
+                    noof_islands+=1
         return noof_islands
 
     def bfs_traversal(self, i,j,grid,visited):

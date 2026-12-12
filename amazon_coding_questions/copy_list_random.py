@@ -41,14 +41,16 @@ class Solution:
         hash_map={}
         if not head:
             return None
-        while temp:
-            new_node=Node(temp.val)
-            hash_map[temp]=new_node
+        new_head=Node(temp.val)
+        hash_map[temp]=new_head
+        temp2=new_head
+        while temp.next:
+            temp2.next=Node(temp.next.val)
+            hash_map[temp.next]=temp2.next
             temp=temp.next
+            temp2=temp2.next
         current=head
-        new_head=hash_map[head]
         while current:
-            hash_map[current].next=hash_map[current.next] if current.next else None
             hash_map[current].random=hash_map[current.random] if current.random else None
             current=current.next
         return new_head

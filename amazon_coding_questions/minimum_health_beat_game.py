@@ -8,16 +8,7 @@ every level. Armor can absorb up to its value on at most one level.
 class Solution:
     def minimumHealth(self, damage: list[int], armor: int) -> int:
         # TODO: Write your solution here.
-        sum=0
-        max_damage=0
-        for num in damage:
-            sum+=num
-            if max_damage<num:
-                max_damage=num
-        if max_damage>=armor:
-            return sum-armor+1
-        elif max_damage<armor:
-            return sum-max_damage+1
+        return sum(damage)-min(max(damage),armor)+1
 
 
 def main() -> None:
